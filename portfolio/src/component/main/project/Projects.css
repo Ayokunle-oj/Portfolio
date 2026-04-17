@@ -1,0 +1,307 @@
+/* Projects.css
+   Portfolio Projects section styles
+   Brand: #170b48 (deep indigo) | #7c6ff7 (accent purple)
+   No CSS variables, no Google Fonts — plain hardcoded values throughout
+*/
+
+
+/* ── Section wrapper ─────────────────────────────────────────────────────── */
+
+.projects-section {
+  background-color: #170b48;         /* deep indigo background */
+  padding: 80px 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+/* ── Section header ──────────────────────────────────────────────────────── */
+
+.projects-header {
+  max-width: 600px;                  /* keeps the header text from stretching too wide */
+  margin-bottom: 40px;
+}
+
+/* Small purple label above the heading */
+.projects-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c6ff7;
+  margin: 0 0 10px 0;
+}
+
+/* Main heading */
+.projects-heading {
+  font-size: 32px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+}
+
+/* Muted subtitle */
+.projects-subheading {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+  line-height: 1.6;
+}
+
+
+/* ── Filter bar ──────────────────────────────────────────────────────────── */
+
+.projects-filters {
+  display: flex;
+  flex-wrap: wrap;                   /* wraps on small screens */
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+/* Individual filter button */
+.filter-btn {
+  background: transparent;
+  border: 1px solid rgba(124, 111, 247, 0.3);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+  font-family: inherit;
+}
+
+.filter-btn:hover {
+  border-color: #7c6ff7;
+  color: #ffffff;
+}
+
+/* Active / selected state */
+.filter-btn--active {
+  background-color: #7c6ff7;
+  border-color: #7c6ff7;
+  color: #ffffff;
+}
+
+
+/* ── Cards grid ──────────────────────────────────────────────────────────── */
+
+.projects-grid {
+  display: grid;
+  /* Auto-fill columns — each at least 280px wide, stretching to fill space */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* Empty state paragraph */
+.projects-empty {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+  padding: 40px 0;
+}
+
+
+/* ── Individual project card ─────────────────────────────────────────────── */
+
+.project-card {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 20px;
+  position: relative;               /* needed for the featured badge to anchor to */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.2s, background-color 0.2s;
+  box-sizing: border-box;
+}
+
+.project-card:hover {
+  border-color: rgba(124, 111, 247, 0.5);
+  background-color: rgba(124, 111, 247, 0.07);
+}
+
+/* Featured cards get a slightly more prominent border by default */
+.project-card--featured {
+  border-color: rgba(124, 111, 247, 0.35);
+}
+
+
+/* ── Featured ribbon badge ───────────────────────────────────────────────── */
+
+/* Hangs down from the top-right corner of the card */
+.featured-badge {
+  position: absolute;
+  top: -1px;
+  right: 18px;
+  background-color: #7c6ff7;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 4px 11px;
+  border-radius: 0 0 8px 8px;       /* rounded only at the bottom */
+}
+
+
+/* ── Card top row (icon + status) ────────────────────────────────────────── */
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Rounded icon square */
+.card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* The emoji inside the icon square */
+.card-icon-emoji {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* Status pill */
+.card-status {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+/* Three status color variants */
+.status-live {
+  background-color: rgba(29, 158, 117, 0.18);
+  color: #5dcaa5;
+}
+
+.status-dev {
+  background-color: rgba(124, 111, 247, 0.18);
+  color: #afa9ec;
+}
+
+.status-concept {
+  background-color: rgba(136, 135, 128, 0.18);
+  color: #b4b2a9;
+}
+
+
+/* ── Card text content ───────────────────────────────────────────────────── */
+
+/* Name + tagline wrapper */
+.card-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.card-tagline {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0;
+}
+
+.card-description {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.7;
+  margin: 0;
+}
+
+
+/* ── Tech stack pills ────────────────────────────────────────────────────── */
+
+.card-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stack-tag {
+  font-size: 11px;
+  font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.5);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+
+/* ── Card action buttons ─────────────────────────────────────────────────── */
+
+/* Pushes the buttons to the bottom of the card using margin-top: auto */
+.card-links {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* Shared styles for both button types */
+.card-link {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+  display: inline-block;
+}
+
+/* Purple "Live" button */
+.card-link--live {
+  background-color: #7c6ff7;
+  color: #ffffff;
+}
+
+.card-link--live:hover {
+  background-color: #9589f8;
+}
+
+/* Ghost "GitHub" button */
+.card-link--github {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.card-link--github:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+
+/* ── Responsive: mobile (below 600px) ───────────────────────────────────── */
+
+@media (max-width: 600px) {
+  .projects-section {
+    padding: 60px 16px;
+  }
+
+  .projects-heading {
+    font-size: 26px;
+  }
+
+  /* Stack the grid into a single column on phones */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
