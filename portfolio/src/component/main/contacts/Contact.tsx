@@ -165,7 +165,7 @@ export default function Contact() {
         async
       />
 
-      <section className="contact-section">
+      <section className="contact-section" id="contact">
         <div className="contact-inner">
           {/* ── Left column ───────────────────────────────── */}
           <div className="contact-left">

@@ -1,0 +1,384 @@
+/* ================================================
+   SkillsSection.css  —  Ayokunle's Portfolio
+   Section bg: #0d1f2d  |  Accent: #7c6ff7
+   ================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- section shell ---- */
+.sk {
+  background: #0d1f2d;
+  min-height: 100vh;
+  padding: 110px 0 96px;
+  position: relative;
+  overflow: hidden;
+  font-family: "Courier New", "Lucida Console", monospace;
+}
+
+.sk::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  left: -80px;
+  width: 380px;
+  height: 380px;
+  border: 1px solid rgba(124, 111, 247, 0.07);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ---- inner container ---- */
+.sk__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* ---- masthead ---- */
+.sk__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding-bottom: 40px;
+  margin-bottom: 64px;
+}
+
+.sk__label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #7c6ff7;
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: translateX(-10px);
+  animation: skSlide 0.5s ease forwards 0.1s;
+}
+
+.sk__h1 {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: clamp(44px, 6vw, 80px);
+  font-weight: 400;
+  color: #dde6ef;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: skUp 0.65s ease forwards 0.2s;
+}
+
+.sk__h1 em {
+  font-style: italic;
+  color: #7c6ff7;
+}
+
+.sk__counter {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: #2e4a60;
+  text-transform: uppercase;
+  padding-bottom: 6px;
+  opacity: 0;
+  animation: skFade 0.5s ease forwards 0.5s;
+}
+
+/* ---- two-column body ---- */
+.sk__body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 0 72px;
+}
+
+/* ---- left nav ---- */
+.sk__nav {
+  padding-top: 6px;
+  opacity: 0;
+  animation: skFade 0.5s ease forwards 0.55s;
+}
+
+.sk__nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: padding-left 0.2s ease;
+}
+
+.sk__nav-item:hover {
+  padding-left: 8px;
+}
+
+.sk__nav-tick {
+  width: 18px;
+  height: 1px;
+  background: rgba(124, 111, 247, 0.3);
+  flex-shrink: 0;
+  transition:
+    width 0.25s ease,
+    background 0.25s ease;
+}
+
+.sk__nav-item.is-active .sk__nav-tick,
+.sk__nav-item:hover .sk__nav-tick {
+  width: 28px;
+  background: #7c6ff7;
+}
+
+.sk__nav-name {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2e4a60;
+  transition: color 0.2s ease;
+}
+
+.sk__nav-item.is-active .sk__nav-name {
+  color: #c4b8ff;
+}
+.sk__nav-item:hover .sk__nav-name {
+  color: #8ea7be;
+}
+
+.sk__nav-count {
+  margin-left: auto;
+  font-size: 10px;
+  color: #1d3347;
+  letter-spacing: 0.1em;
+}
+
+.sk__nav-item.is-active .sk__nav-count {
+  color: rgba(124, 111, 247, 0.5);
+}
+
+/* ---- skill list ---- */
+.sk__list {
+  list-style: none;
+}
+
+.sk__item {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 0 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(16px);
+  animation: skSlide 0.4s ease forwards;
+}
+
+.sk__item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(124, 111, 247, 0.04);
+  transform: translateX(-101%);
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+
+.sk__item:hover::before {
+  transform: translateX(0);
+}
+
+.sk__num {
+  font-size: 10px;
+  color: #1d3347;
+  letter-spacing: 0.1em;
+  text-align: right;
+  transition: color 0.2s ease;
+}
+
+.sk__item:hover .sk__num {
+  color: rgba(124, 111, 247, 0.4);
+}
+
+.sk__info {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sk__name {
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: #c0cdd9;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+
+.sk__item:hover .sk__name {
+  color: #dde6ef;
+}
+
+.sk__tag {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+}
+
+.sk__tag--expert {
+  background: rgba(124, 111, 247, 0.15);
+  color: #a89cf7;
+}
+.sk__tag--proficient {
+  background: rgba(56, 189, 130, 0.1);
+  color: #38bd82;
+}
+.sk__tag--learning {
+  background: rgba(255, 180, 50, 0.1);
+  color: #f0a030;
+}
+
+.sk__meta {
+  font-size: 10px;
+  color: #1d3347;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: right;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.sk__item:hover .sk__meta {
+  color: #2e4a60;
+}
+
+/* ---- footer strip ---- */
+.sk__footer {
+  margin-top: 72px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  opacity: 0;
+  animation: skFade 0.6s ease forwards 1s;
+}
+
+.sk__footer-left {
+  font-size: 11px;
+  color: #1d3347;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  line-height: 1.9;
+}
+
+.sk__footer-left strong {
+  color: #2e4a60;
+}
+
+.sk__chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sk__chip {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1px solid rgba(124, 111, 247, 0.2);
+  border-radius: 2px;
+  color: #3d5a70;
+  cursor: default;
+  transition: all 0.2s ease;
+}
+
+.sk__chip:hover {
+  border-color: rgba(124, 111, 247, 0.5);
+  color: #a89cf7;
+  background: rgba(124, 111, 247, 0.06);
+}
+
+/* ---- keyframes ---- */
+@keyframes skUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes skSlide {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes skFade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---- responsive ---- */
+@media (max-width: 720px) {
+  .sk__inner {
+    padding: 0 24px;
+  }
+  .sk__head {
+    grid-template-columns: 1fr;
+  }
+  .sk__counter {
+    display: none;
+  }
+  .sk__body {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .sk__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 32px;
+    padding-top: 0;
+  }
+  .sk__nav-item {
+    border: 1px solid rgba(124, 111, 247, 0.2);
+    border-radius: 3px;
+    padding: 7px 14px;
+    width: auto;
+  }
+  .sk__nav-item.is-active {
+    background: rgba(124, 111, 247, 0.1);
+  }
+  .sk__nav-tick,
+  .sk__nav-count {
+    display: none;
+  }
+  .sk__nav-item:hover {
+    padding-left: 14px;
+  }
+  .sk__name {
+    font-size: 18px;
+  }
+  .sk__meta {
+    display: none;
+  }
+}
